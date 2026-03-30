@@ -1,8 +1,7 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
-import { FontAwesome } from '@expo/vector-icons';
 
 export default function Home() {
   const navigation = useNavigation();
@@ -11,13 +10,19 @@ export default function Home() {
     <SafeAreaView style={styles.container}>
       <StatusBar style="auto" />
 
-      <FontAwesome name="shopping-cart" size={50} color="purple" />
+      {/* LOGO */}
+      <Image 
+        source={require("../../../../assets/nexora_technologies_logo.jpg")} 
+        style={styles.logo}
+      />
 
-      <Text style={styles.titulo}>Loja Tech</Text>
+      {/* Textos */}
+      <Text style={styles.titulo}>Loja NEXORA</Text>
       <Text style={styles.descricao}>
         Bem-vindo à nossa loja de tecnologia!
       </Text>
 
+      {/* Botões */}
       <TouchableOpacity 
         style={styles.botao}
         onPress={() => navigation.navigate('Produtos')}
@@ -42,23 +47,36 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     padding: 20,
+    backgroundColor: '#f8f8f7'
+  },
+  logo: {
+    width: '100%',
+    height: 150,
+    resizeMode: 'contain',
+    marginBottom: 40,
   },
   titulo: {
-    fontSize: 24,
+    fontSize: 26,
     fontWeight: 'bold',
-    marginTop: 10,
+    marginBottom: 5,
   },
   descricao: {
     textAlign: 'center',
-    marginBottom: 20,
+    marginBottom: 25,
+    fontSize: 14,
+    color: '#555',
   },
   botao: {
-    backgroundColor: 'purple',
-    padding: 10,
+    backgroundColor: '#436e8c',
+    padding: 12,
     marginTop: 10,
-    borderRadius: 5,
+    borderRadius: 8,
+    width: 220,
+    alignItems: 'center',
   },
   textoBotao: {
     color: '#fff',
-  }
+    fontWeight: 'bold',
+    fontSize: 16,
+  },
 });

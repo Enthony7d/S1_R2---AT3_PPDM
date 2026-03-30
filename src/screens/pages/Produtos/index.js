@@ -151,7 +151,7 @@ const styles = StyleSheet.create({
     borderRadius: 5,
   },
   botao: {
-    backgroundColor: 'purple',
+    backgroundColor: '#436e8c',
     padding: 10,
     borderRadius: 5,
     marginTop: 5,
